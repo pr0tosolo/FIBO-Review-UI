@@ -1,0 +1,208 @@
+-- TigerGraph GSQL DDL for Semantic Engine & Agent Memory
+-- Graph: SemanticEngine
+
+-- ==============================================================================
+-- 1. Create Graph
+-- ==============================================================================
+CREATE GRAPH SemanticEngine();
+USE GRAPH SemanticEngine;
+
+-- ==============================================================================
+-- 2. Vertex Types
+-- ==============================================================================
+
+-- ------------------------------------------------------------------------------
+-- Business Topology
+-- ------------------------------------------------------------------------------
+CREATE VERTEX LineOfBusiness (
+    PRIMARY_ID lob_id STRING,
+    name STRING,
+    description STRING,
+    created_ts DATETIME,
+    updated_ts DATETIME
+) WITH primary_id_as_attribute="true";
+
+CREATE VERTEX Application (
+    PRIMARY_ID app_id STRING,
+    name STRING,
+    description STRING,
+    created_ts DATETIME,
+    updated_ts DATETIME
+) WITH primary_id_as_attribute="true";
+
+CREATE VERTEX DataService (
+    PRIMARY_ID service_id STRING,
+    name STRING,
+    endpoint_url STRING,
+    protocol STRING, -- "REST", "GRAPHQL", "GRPC"
+    description STRING,
+    created_ts DATETIME,
+    updated_ts DATETIME
+) WITH primary_id_as_attribute="true";
+
+CREATE VERTEX Dataset (
+    PRIMARY_ID dataset_id STRING,
+    name STRING,
+    type STRING, -- "TABLE", "STREAM", "VIEW"
+    source_system STRING,
+    description STRING,
+    created_ts DATETIME,
+    updated_ts DATETIME
+) WITH primary_id_as_attribute="true";
+
+CREATE VERTEX DataElement (
+    PRIMARY_ID element_id STRING, -- e.g. "dataset_id:column_name"
+    name STRING,
+    data_type STRING, -- "STRING", "INT", "DATE"
+    description STRING,
+    created_ts DATETIME,
+    updated_ts DATETIME
+) WITH primary_id_as_attribute="true";
+
+-- ------------------------------------------------------------------------------
+-- Taxonomy & Ontology
+-- ------------------------------------------------------------------------------
+CREATE VERTEX TaxonomyTerm (
+    PRIMARY_ID term_uri STRING, -- e.g. "chase-pay:BillPayInstruction"
+    name STRING,
+    definition STRING,
+    vocabulary STRING, -- "FIBO", "CHASE-PAY"
+    created_ts DATETIME,
+    updated_ts DATETIME
+) WITH primary_id_as_attribute="true";
+
+CREATE VERTEX OntologyConcept (
+    PRIMARY_ID concept_uri STRING, -- e.g. "fibo-pty:Party"
+    name STRING,
+    definition STRING,
+    source_ontology STRING,
+    created_ts DATETIME,
+    updated_ts DATETIME
+) WITH primary_id_as_attribute="true";
+
+-- ------------------------------------------------------------------------------
+-- Product Catalog
+-- ------------------------------------------------------------------------------
+CREATE VERTEX Product (
+    PRIMARY_ID product_id STRING,
+    name STRING,
+    description STRING,
+    created_ts DATETIME,
+    updated_ts DATETIME
+) WITH primary_id_as_attribute="true";
+
+CREATE VERTEX Feature (
+    PRIMARY_ID feature_id STRING,
+    name STRING,
+    description STRING,
+    created_ts DATETIME,
+    updated_ts DATETIME
+) WITH primary_id_as_attribute="true";
+
+CREATE VERTEX FeatureProperty (
+    PRIMARY_ID property_id STRING,
+    name STRING,
+    description STRING,
+    created_ts DATETIME,
+    updated_ts DATETIME
+) WITH primary_id_as_attribute="true";
+
+-- ------------------------------------------------------------------------------
+-- Agent Operating Memory (AOM) - Definitions & Metadata
+-- ------------------------------------------------------------------------------
+-- Note: No CustomerParty instances here. Only Definitions.
+
+CREATE VERTEX AgentDefinition (
+    PRIMARY_ID agent_id STRING, -- e.g. "ChasePay"
+    name STRING,
+    role STRING,
+    created_ts DATETIME,
+    updated_ts DATETIME
+) WITH primary_id_as_attribute="true";
+
+CREATE VERTEX FeatureContextDefinition (
+    PRIMARY_ID context_id STRING, -- e.g. "billpay" (Generic, not per-customer)
+    context_type STRING, -- "billpay", "zelle", "transfer"
+    schema_version STRING,
+    created_ts DATETIME,
+    updated_ts DATETIME
+) WITH primary_id_as_attribute="true";
+
+CREATE VERTEX MemorySectionDefinition (
+    PRIMARY_ID section_id STRING, -- e.g. "billpay:payees_due"
+    section_type STRING, -- "payees_due", "limits"
+    redis_key_template STRING, -- "cust:{customer_id}:mem:payments:billpay:payees_due:v1"
+    rml_mapping_uri STRING, -- "http://example.com/rml#ZelleLimitsMapping"
+    ttl_seconds INT,
+    max_stale_seconds INT,
+    priority INT,
+    source_system STRING,
+    latency_class STRING, -- "hot", "warm", "cold"
+    required_for_actions SET<STRING>,
+    created_ts DATETIME,
+    updated_ts DATETIME
+) WITH primary_id_as_attribute="true";
+
+CREATE VERTEX ActionTemplate (
+    PRIMARY_ID action_id STRING, -- e.g. "send_zelle"
+    display_name STRING,
+    tool_name STRING, -- "payments.sendZelle"
+    validation_rules STRING, -- JSON string or reference
+    created_ts DATETIME,
+    updated_ts DATETIME
+) WITH primary_id_as_attribute="true";
+
+
+-- ------------------------------------------------------------------------------
+-- Conversation History
+-- ------------------------------------------------------------------------------
+CREATE VERTEX Conversation (
+    PRIMARY_ID conversation_id STRING,
+    started_at DATETIME,
+    ended_at DATETIME,
+    status STRING, -- "ACTIVE", "CLOSED"
+    channel STRING,
+    created_ts DATETIME,
+    updated_ts DATETIME
+) WITH primary_id_as_attribute="true";
+
+CREATE VERTEX Message (
+    PRIMARY_ID message_id STRING,
+    role STRING, -- "USER", "AGENT", "SYSTEM"
+    content_body STRING,
+    timestamp DATETIME,
+    created_ts DATETIME,
+    updated_ts DATETIME
+) WITH primary_id_as_attribute="true";
+
+-- ==============================================================================
+-- 3. Edge Types
+-- ==============================================================================
+
+-- Topology
+CREATE DIRECTED EDGE LOB_HAS_APP (FROM LineOfBusiness, TO Application, created_ts DATETIME);
+CREATE DIRECTED EDGE LOB_HAS_SERVICE (FROM LineOfBusiness, TO DataService, created_ts DATETIME);
+CREATE DIRECTED EDGE LOB_OWNS_DATASET (FROM LineOfBusiness, TO Dataset, created_ts DATETIME);
+CREATE DIRECTED EDGE APP_CONSUMES_SERVICE (FROM Application, TO DataService, created_ts DATETIME);
+CREATE DIRECTED EDGE SERVICE_EXPOSES_DATASET (FROM DataService, TO Dataset, created_ts DATETIME);
+CREATE DIRECTED EDGE DATASET_HAS_ELEMENT (FROM Dataset, TO DataElement, created_ts DATETIME);
+
+-- Taxonomy Mappings
+CREATE DIRECTED EDGE ELEMENT_DEFINED_BY_TERM (FROM DataElement, TO TaxonomyTerm, confidence DOUBLE, created_ts DATETIME);
+CREATE DIRECTED EDGE PROPERTY_DEFINED_BY_TERM (FROM FeatureProperty, TO TaxonomyTerm, created_ts DATETIME);
+CREATE DIRECTED EDGE TERM_IS_ONTOLOGY_CONCEPT (FROM TaxonomyTerm, TO OntologyConcept, relationship STRING, created_ts DATETIME);
+
+-- Product Catalog Structure
+CREATE DIRECTED EDGE PRODUCT_HAS_FEATURE (FROM Product, TO Feature, created_ts DATETIME);
+CREATE DIRECTED EDGE FEATURE_HAS_PROPERTY (FROM Feature, TO FeatureProperty, created_ts DATETIME);
+CREATE DIRECTED EDGE FEATURE_ENABLES_ACTION (FROM Feature, TO ActionTemplate, created_ts DATETIME);
+
+-- Agent Memory Pointers (Definitions)
+CREATE DIRECTED EDGE AGENT_USES_CONTEXT (FROM AgentDefinition, TO FeatureContextDefinition, created_ts DATETIME);
+CREATE DIRECTED EDGE CONTEXT_CONTAINS_SECTION (FROM FeatureContextDefinition, TO MemorySectionDefinition, priority INT, created_ts DATETIME);
+CREATE DIRECTED EDGE ACTION_REQUIRES_SECTION (FROM ActionTemplate, TO MemorySectionDefinition, created_ts DATETIME);
+
+-- Context to Feature Mapping
+CREATE DIRECTED EDGE CONTEXT_INSTANTIATES_FEATURE (FROM FeatureContextDefinition, TO Feature, created_ts DATETIME);
+
+-- Note: Conversation Graph edges (Customer, Message) removed as they are Runtime Instances, not Metadata.

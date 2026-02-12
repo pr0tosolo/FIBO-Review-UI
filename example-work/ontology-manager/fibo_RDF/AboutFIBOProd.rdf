@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE rdf:RDF [
+	<!ENTITY cmns-av "https://www.omg.org/spec/Commons/AnnotationVocabulary/">
+	<!ENTITY dct "http://purl.org/dc/terms/">
+	<!ENTITY fibo-fnd-utl-av "https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/">
+	<!ENTITY fibo-prod "https://spec.edmcouncil.org/fibo/ontology/AboutFIBOProd/">
+	<!ENTITY owl "http://www.w3.org/2002/07/owl#">
+	<!ENTITY rdf "http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<!ENTITY rdfs "http://www.w3.org/2000/01/rdf-schema#">
+	<!ENTITY skos "http://www.w3.org/2004/02/skos/core#">
+	<!ENTITY xsd "http://www.w3.org/2001/XMLSchema#">	
+]>	
+<rdf:RDF xml:base="https://spec.edmcouncil.org/fibo/ontology/AboutFIBOProd/"
+	xmlns:cmns-av="https://www.omg.org/spec/Commons/AnnotationVocabulary/"
+	xmlns:dct="http://purl.org/dc/terms/"
+	xmlns:fibo-fnd-utl-av="https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/"
+	xmlns:fibo-prod="https://spec.edmcouncil.org/fibo/ontology/AboutFIBOProd/"
+	xmlns:owl="http://www.w3.org/2002/07/owl#"
+	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+	xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+	xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+	
+ <owl:Ontology rdf:about="https://spec.edmcouncil.org/fibo/ontology/AboutFIBOProd/">
+ 		<rdfs:label>About FIBO Production</rdfs:label>
+		<dct:abstract>This ontology is provided for the convenience of FIBO users. It loads all of the very latest FIBO production ontologies based on the contents of GitHub, rather than those that comprise a specific version, such as a quarterly release. Note that metadata files and other 'load' files, such as the various domain-specific 'all' files, are intentionally excluded.</dct:abstract>
+		<dct:issued rdf:datatype="&xsd;dateTime">2018-03-31T18:00:00</dct:issued>
+		<dct:license>Copyright (c) 2013-2025 EDM Council, Inc.
+Copyright (c) 2013-2025 Object Management Group, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &apos;Software&apos;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &apos;AS IS&apos;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+		
+		See https://opensource.org/licenses/MIT.</dct:license>
+		<dct:modified rdf:datatype="&xsd;dateTime">2025-12-16T18:00:00</dct:modified>
+		<cmns-av:copyright>Copyright (c) 2013-2025 EDM Council, Inc.</cmns-av:copyright>
+		<cmns-av:copyright>Copyright (c) 2013-2025 Object Management Group, Inc.</cmns-av:copyright>	
+		<rdfs:seeAlso rdf:datatype="&xsd;anyURI">https://spec.edmcouncil.org/fibo/</rdfs:seeAlso>
+		
+	<!-- 
+	///////////////////////////////////////////////////////////////////////////////////////
+	//
+	// Business Entities (BE) Domain
+	//
+	///////////////////////////////////////////////////////////////////////////////////////
+	-->
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/FunctionalEntities/FunctionalEntities/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/FunctionalEntities/Publishers/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/GovernmentEntities/AsianJurisdiction/CentralAsiaGovernmentEntitiesAndJurisdictions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/GovernmentEntities/AsianJurisdiction/EasternAsiaGovernmentEntitiesAndJurisdictions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/GovernmentEntities/AsianJurisdiction/SoutheasternAsiaGovernmentEntitiesAndJurisdictions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/GovernmentEntities/AsianJurisdiction/SouthernAsiaGovernmentEntitiesAndJurisdictions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/GovernmentEntities/AsianJurisdiction/WesternAsiaGovernmentEntitiesAndJurisdictions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/GovernmentEntities/EuropeanJurisdiction/EUGovernmentEntitiesAndJurisdictions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/GovernmentEntities/EuropeanJurisdiction/EasternEuropeGovernmentEntitiesAndJurisdictions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/GovernmentEntities/EuropeanJurisdiction/NorthernEuropeGovernmentEntitiesAndJurisdictions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/GovernmentEntities/EuropeanJurisdiction/SouthernEuropeGovernmentEntitiesAndJurisdictions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/GovernmentEntities/EuropeanJurisdiction/UKGovernmentEntitiesAndJurisdictions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/GovernmentEntities/EuropeanJurisdiction/WesternEuropeGovernmentEntitiesAndJurisdictions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/GovernmentEntities/GovernmentEntities/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/GovernmentEntities/LatinAmericanJurisdiction/CentralAmericanGovernmentEntitiesAndJurisdictions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/GovernmentEntities/LatinAmericanJurisdiction/SouthAmericanGovernmentEntitiesAndJurisdictions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/GovernmentEntities/NorthAmericanJurisdiction/CAGovernmentEntitiesAndJurisdictions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/GovernmentEntities/NorthAmericanJurisdiction/CaribbeanGovernmentEntitiesAndJurisdictions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/GovernmentEntities/NorthAmericanJurisdiction/MXGovernmentEntitiesAndJurisdictions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/GovernmentEntities/NorthAmericanJurisdiction/USGovernmentEntitiesAndJurisdictions/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/LegalEntities/CorporateBodies/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/LegalEntities/FormalBusinessOrganizations/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/LegalEntities/LEIEntities/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/LegalEntities/LegalPersons/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/LegalEntities/NorthAmericanEntities/USExampleEntities/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/OwnershipAndControl/ControlParties/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/OwnershipAndControl/CorporateControl/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/OwnershipAndControl/CorporateOwnership/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/OwnershipAndControl/Executives/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/OwnershipAndControl/OwnershipParties/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/Partnerships/Partnerships/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/PrivateLimitedCompanies/PrivateLimitedCompanies/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/SoleProprietorships/SoleProprietorships/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/BE/Trusts/Trusts/"/>
+
+	<!-- 
+	///////////////////////////////////////////////////////////////////////////////////////
+	//
+	// Corporate Actions and Events (CAE) Domain
+	//
+	///////////////////////////////////////////////////////////////////////////////////////
+	-->	 
+
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/CAE/CorporateEvents/CorporateActions/"/>
+	
+	<!-- 
+	///////////////////////////////////////////////////////////////////////////////////////
+	//
+	// Derivatives (DER) Domain
+	//
+	///////////////////////////////////////////////////////////////////////////////////////
+	-->		
+			
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/DER/CreditDerivatives/CreditDefaultSwaps/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/DER/DerivativesContracts/CommoditiesContracts/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/DER/DerivativesContracts/CurrencyContracts/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/DER/DerivativesContracts/DerivativesBasics/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/DER/DerivativesContracts/DerivativesMasterAgreements/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/DER/DerivativesContracts/ExoticOptions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/DER/DerivativesContracts/FuturesAndForwards/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/DER/DerivativesContracts/Options/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/DER/DerivativesContracts/RightsAndWarrants/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/DER/DerivativesContracts/StructuredInstruments/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/DER/DerivativesContracts/Swaps/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/DER/DerivativesContracts/SwapsIndividuals/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/DER/RateDerivatives/IRSwapExampleIndividuals/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/DER/RateDerivatives/IRSwaps/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/DER/RateDerivatives/RateDerivatives/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/DER/SecurityBasedDerivatives/SecurityBasedDerivatives/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/DER/SecurityBasedDerivatives/EquitySwaps/"/>
+		
+	<!-- 
+	///////////////////////////////////////////////////////////////////////////////////////
+	//
+	// Financial Business and Commerce (FBC) Domain
+	//
+	///////////////////////////////////////////////////////////////////////////////////////
+	-->	
+	 
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/DebtAndEquities/CreditEvents/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/DebtAndEquities/Debt/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/DebtAndEquities/Guaranty/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FinancialInstruments/FinancialInstruments/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FinancialInstruments/InstrumentPricing/"/>		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FinancialInstruments/Settlement/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FunctionalEntities/BusinessCenters/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FunctionalEntities/BusinessCentersIndividuals/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FunctionalEntities/BusinessRegistries/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FunctionalEntities/EuropeanEntities/EUFinancialServicesEntities/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FunctionalEntities/EuropeanEntities/EURegulatoryAgencies/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FunctionalEntities/EuropeanEntities/EuropeanFinancialServicesEntitiesIndividuals/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FunctionalEntities/FinancialServicesEntities/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FunctionalEntities/InternationalRegistriesAndAuthorities/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FunctionalEntities/Markets/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FunctionalEntities/MarketsIndividuals/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FunctionalEntities/NorthAmericanEntities/CAFinancialServicesEntities/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FunctionalEntities/NorthAmericanEntities/CARegulatoryAgencies/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FunctionalEntities/NorthAmericanEntities/USFinancialServicesEntities/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FunctionalEntities/NorthAmericanEntities/USFinancialServicesEntitiesIndividuals/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FunctionalEntities/NorthAmericanEntities/USMarketsAndExchangesIndividuals/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FunctionalEntities/NorthAmericanEntities/USRegulatoryAgencies/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FunctionalEntities/NorthAmericanEntities/USExampleIndividuals/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FunctionalEntities/RegulatoryAgencies/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/ProductsAndServices/ClientsAndAccounts/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/ProductsAndServices/FinancialProductsAndServices/"/>
+		
+	<!-- 
+	///////////////////////////////////////////////////////////////////////////////////////
+	//
+	// Foundations (FND) Domain
+	//
+	///////////////////////////////////////////////////////////////////////////////////////
+	-->
+	 
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Accounting/AccountingEquity/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Accounting/CurrencyAmount/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Accounting/ISO4217-CurrencyCodes/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/AgentsAndPeople/Agents/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/AgentsAndPeople/People/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Agreements/Agreements/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Agreements/Contracts/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Arrangements/Arrangements/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Arrangements/Assessments/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Arrangements/ClassificationSchemes/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Arrangements/Documents/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Arrangements/IdentifiersAndIndices/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Arrangements/Lifecycles/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Arrangements/Ratings/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Arrangements/Reporting/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/DatesAndTimes/BusinessDates/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/DatesAndTimes/FinancialDates/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/DatesAndTimes/Occurrences/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/GoalsAndObjectives/Objectives/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Law/LegalCapacity/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Law/LegalCore/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Organizations/FormalOrganizations/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/OwnershipAndControl/Control/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/OwnershipAndControl/Ownership/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/OwnershipAndControl/OwnershipAndControl/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Parties/Parties/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Places/Addresses/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Places/RealProperty/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Places/VirtualPlaces/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Places/NorthAmerica/USPostalServiceAddresses/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Places/NorthAmerica/USPostalServiceAddressesIndividuals/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/ProductsAndServices/PaymentsAndSchedules/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/ProductsAndServices/ProductsAndServices/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Relations/Relations/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Utilities/Analytics/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Utilities/AnnotationVocabulary/"/>
+		
+	<!-- 
+	///////////////////////////////////////////////////////////////////////////////////////
+	//
+	// Indicators and Indices (IND) Domain
+	//
+	///////////////////////////////////////////////////////////////////////////////////////
+	-->
+	 
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/IND/EconomicIndicators/EconomicIndicators/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/IND/EconomicIndicators/NorthAmericanIndicators/CAEconomicIndicators/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/IND/EconomicIndicators/NorthAmericanIndicators/USEconomicIndicators/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/IND/ForeignExchange/ForeignExchange/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/IND/Indicators/Indicators/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/IND/InterestRates/InterestRates/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/IND/InterestRates/CommonInterestRates/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/IND/InterestRates/MarketDataProviders/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/IND/MarketIndices/BasketIndices/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/IND/MarketIndices/EquityIndexExampleIndividuals/"/>
+		
+	<!-- 
+	///////////////////////////////////////////////////////////////////////////////////////
+	//
+	// Loan (LOAN) Domain
+	//
+	///////////////////////////////////////////////////////////////////////////////////////
+	-->
+
+	<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/LOAN/LoansGeneral/Loans/"/>
+	<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/LOAN/LoansSpecific/CardAccounts/"/>
+	<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/LOAN/LoansSpecific/CommercialLoans/"/>
+	<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/LOAN/LoansSpecific/ConsumerLoans/"/>
+	<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/LOAN/LoansSpecific/GreenLoans/"/>
+	<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/LOAN/LoansSpecific/StudentLoans/"/>
+	<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/LOAN/RealEstateLoans/Mortgages/"/>
+	
+	<!-- 
+	///////////////////////////////////////////////////////////////////////////////////////
+	//
+	// Securities (SEC) Domain
+	//
+	///////////////////////////////////////////////////////////////////////////////////////
+	-->
+	
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Debt/AssetBackedSecurities/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Debt/Bonds/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Debt/DebtInstruments/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Debt/DistributedLoans/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Debt/ExerciseConventions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Debt/PoolBackedSecurities/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Debt/TradedShortTermDebt/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Equities/DepositaryReceipts/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Equities/EquityCFIClassificationIndividuals/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Equities/EquityInstruments/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Equities/EquitiesExampleIndividuals/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Funds/Funds/"/>
+		
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Securities/EuropeanSecurities/EUSecuritiesRestrictions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Securities/NorthAmericanSecurities/USSecuritiesRestrictions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Securities/Baskets/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Securities/ParametricSchedules/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Securities/Pools/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Securities/SecuritiesClassification/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Securities/SecuritiesIdentification/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Securities/SecuritiesIdentificationIndividuals/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Securities/SecuritiesIssuance/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Securities/SecuritiesListings/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Securities/SecuritiesRestrictions/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Securities/SecurityAssets/"/>
+
+		<owl:versionIRI rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/AboutFIBOProd/"/>
+ </owl:Ontology>
+
+</rdf:RDF>

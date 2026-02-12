@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE rdf:RDF [
+	<!ENTITY cmns-av "https://www.omg.org/spec/Commons/AnnotationVocabulary/">
+	<!ENTITY dcterms "http://purl.org/dc/terms/">
+	<!ENTITY fibo-fnd-utl-av "https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/">
+	<!ENTITY fibo-sec-dbt-mod "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/MetadataSECDebt/">
+	<!ENTITY owl "http://www.w3.org/2002/07/owl#">
+	<!ENTITY rdf "http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<!ENTITY rdfs "http://www.w3.org/2000/01/rdf-schema#">
+	<!ENTITY xsd "http://www.w3.org/2001/XMLSchema#">
+]>
+<rdf:RDF xml:base="https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/MetadataSECDebt/"
+	xmlns:cmns-av="https://www.omg.org/spec/Commons/AnnotationVocabulary/"
+	xmlns:dcterms="http://purl.org/dc/terms/"
+	xmlns:fibo-fnd-utl-av="https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/"
+	xmlns:fibo-sec-dbt-mod="https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/MetadataSECDebt/"
+	xmlns:owl="http://www.w3.org/2002/07/owl#"
+	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+	xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+	
+	<owl:Ontology rdf:about="https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/MetadataSECDebt/">
+		<rdfs:label>Metadata about the EDMC-FIBO Securities (SEC) Debt Module</rdfs:label>
+		<dcterms:abstract>The SEC Debt Module covers content specific to debt instruments, including but not limited to bonds and asset-backed securities. This ontology provides metadata about the Debt module and its contents.</dcterms:abstract>
+		<dcterms:issued rdf:datatype="&xsd;dateTime">2018-03-31T18:00:00</dcterms:issued>
+		<dcterms:license rdf:datatype="&xsd;anyURI">http://opensource.org/licenses/MIT</dcterms:license>
+		<dcterms:modified rdf:datatype="&xsd;dateTime">2024-11-15T18:00:00</dcterms:modified>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Utilities/AnnotationVocabulary/"/>
+		<owl:imports rdf:resource="https://www.omg.org/spec/Commons/AnnotationVocabulary/"/>
+		<owl:versionIRI rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/SEC/Debt/MetadataSECDebt/"/>
+		<cmns-av:copyright>Copyright (c) 2018-2024 EDM Council, Inc.</cmns-av:copyright>
+		<cmns-av:copyright>Copyright (c) 2018-2024 Object Management Group, Inc.</cmns-av:copyright>
+	</owl:Ontology>
+	
+	<owl:NamedIndividual rdf:about="&fibo-sec-dbt-mod;DebtModule">
+		<rdf:type rdf:resource="&fibo-fnd-utl-av;Module"/>
+		<rdfs:label>debt module</rdfs:label>
+		<dcterms:abstract>This module defines debt securities contracts both cash and synthetic, such as bonds, structured finance instruments, short term or money market instruments, and other contracts characterized by the holding of some debt of the issuer or primary party by the holder or counterparty.</dcterms:abstract>
+		<dcterms:contributor>Adaptive, Inc.</dcterms:contributor>
+		<dcterms:contributor>BIAN</dcterms:contributor>
+		<dcterms:contributor>Bloomberg LP</dcterms:contributor>
+		<dcterms:contributor>Citigroup</dcterms:contributor>
+		<dcterms:contributor>Credit Suisse</dcterms:contributor>
+		<dcterms:contributor>Dassault Systemes / No Magic</dcterms:contributor>
+		<dcterms:contributor>Deutsche Bank</dcterms:contributor>
+		<dcterms:contributor>Exprentis</dcterms:contributor>
+		<dcterms:contributor>Federated Knowledge LLC</dcterms:contributor>
+		<dcterms:contributor>Goldman Sachs</dcterms:contributor>
+		<dcterms:contributor>HP Enterprise / Mphasis</dcterms:contributor>
+		<dcterms:contributor>John F. Gemski</dcterms:contributor>
+		<dcterms:contributor>John F. Tierney</dcterms:contributor>
+		<dcterms:contributor>Mizuho</dcterms:contributor>
+		<dcterms:contributor>Nordea Bank AB</dcterms:contributor>
+		<dcterms:contributor>Office of Financial Research (US Dept of the Treasury)</dcterms:contributor>
+		<dcterms:contributor>ProBanker Simulations, LLC</dcterms:contributor>
+		<dcterms:contributor>Quarule</dcterms:contributor>
+		<dcterms:contributor>State Street Bank and Trust</dcterms:contributor>
+		<dcterms:contributor>Statistics Canada</dcterms:contributor>
+		<dcterms:contributor>Tahoe Blue Ltd</dcterms:contributor>
+		<dcterms:contributor>Thematix Partners LLC</dcterms:contributor>
+		<dcterms:contributor>Wells Fargo</dcterms:contributor>
+		<dcterms:contributor>agnos.ai U.K. Ltd</dcterms:contributor>
+		<dcterms:hasPart rdf:resource="https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/AssetBackedSecurities/"/>
+		<dcterms:hasPart rdf:resource="https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/Bonds/"/>
+		<dcterms:hasPart rdf:resource="https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/CollateralizedDebtObligations/"/>
+		<dcterms:hasPart rdf:resource="https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/DebtInstruments/"/>
+		<dcterms:hasPart rdf:resource="https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/DistributedLoans/"/>
+		<dcterms:hasPart rdf:resource="https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/ExerciseConventions/"/>
+		<dcterms:hasPart rdf:resource="https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/MortgageBackedSecurities/"/>
+		<dcterms:hasPart rdf:resource="https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/PoolBackedSecurities/"/>
+		<dcterms:hasPart rdf:resource="https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/SyntheticCDOs/"/>
+		<dcterms:hasPart rdf:resource="https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/TradedShortTermDebt/"/>
+		<dcterms:license rdf:datatype="&xsd;anyURI">http://opensource.org/licenses/MIT</dcterms:license>
+		<dcterms:title>FIBO SEC Debt Module</dcterms:title>
+		<dcterms:title>Financial Industry Business Ontology (FIBO) Securities and Equities (SEC) Debt Module</dcterms:title>
+		<rdfs:isDefinedBy rdf:resource="https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/MetadataSECDebt/"/>
+		<rdfs:seeAlso rdf:resource="https://www.edmcouncil.org/fibo/"/>
+		<cmns-av:copyright>Copyright (c) 2018-2024 EDM Council, Inc.</cmns-av:copyright>
+		<cmns-av:copyright>Copyright (c) 2018-2024 Object Management Group, Inc.</cmns-av:copyright>
+	</owl:NamedIndividual>
+
+</rdf:RDF>

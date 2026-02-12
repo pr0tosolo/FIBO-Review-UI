@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE rdf:RDF [
+	<!ENTITY cmns-av "https://www.omg.org/spec/Commons/AnnotationVocabulary/">
+	<!ENTITY dcterms "http://purl.org/dc/terms/">
+	<!ENTITY fibo-der-sbd-mod "https://spec.edmcouncil.org/fibo/ontology/DER/SecurityBasedDerivatives/MetadataDERSecurityBasedDerivatives/">
+	<!ENTITY fibo-fnd-utl-av "https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/">
+	<!ENTITY owl "http://www.w3.org/2002/07/owl#">
+	<!ENTITY rdf "http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<!ENTITY rdfs "http://www.w3.org/2000/01/rdf-schema#">
+	<!ENTITY xsd "http://www.w3.org/2001/XMLSchema#">
+]>
+<rdf:RDF xml:base="https://spec.edmcouncil.org/fibo/ontology/DER/SecurityBasedDerivatives/MetadataDERSecurityBasedDerivatives/"
+	xmlns:cmns-av="https://www.omg.org/spec/Commons/AnnotationVocabulary/"
+	xmlns:dcterms="http://purl.org/dc/terms/"
+	xmlns:fibo-der-sbd-mod="https://spec.edmcouncil.org/fibo/ontology/DER/SecurityBasedDerivatives/MetadataDERSecurityBasedDerivatives/"
+	xmlns:fibo-fnd-utl-av="https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/"
+	xmlns:owl="http://www.w3.org/2002/07/owl#"
+	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+	xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+	
+	<owl:Ontology rdf:about="https://spec.edmcouncil.org/fibo/ontology/DER/SecurityBasedDerivatives/MetadataDERSecurityBasedDerivatives/">
+		<rdfs:label>Metadata about the EDMC-FIBO Derivatives (DER) Security-Based Derivatives Module</rdfs:label>
+		<dcterms:abstract>The security-based derivatives module covers derivatives that have underlying securities, including those based on market indices or baskets securities.</dcterms:abstract>
+		<dcterms:issued rdf:datatype="&xsd;dateTime">2018-03-31T18:00:00</dcterms:issued>
+		<dcterms:license rdf:datatype="&xsd;anyURI">http://opensource.org/licenses/MIT</dcterms:license>
+		<dcterms:modified rdf:datatype="&xsd;dateTime">2023-02-03T18:00:00</dcterms:modified>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Utilities/AnnotationVocabulary/"/>
+		<owl:imports rdf:resource="https://www.omg.org/spec/Commons/AnnotationVocabulary/"/>
+		<owl:versionIRI rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/DER/SecurityBasedDerivatives/MetadataDERSecurityBasedDerivatives/"/>
+		<cmns-av:copyright>Copyright (c) 2018-2023 EDM Council, Inc.</cmns-av:copyright>
+		<cmns-av:copyright>Copyright (c) 2018-2023 Object Management Group, Inc.</cmns-av:copyright>
+	</owl:Ontology>
+	
+	<owl:NamedIndividual rdf:about="&fibo-der-sbd-mod;SecurityBasedDerivativesModule">
+		<rdf:type rdf:resource="&fibo-fnd-utl-av;Module"/>
+		<rdfs:label>security-based derivatives module</rdfs:label>
+		<dcterms:abstract>The security-based derivatives module covers derivatives that have underlying securities, including those based on market indices or baskets securities.</dcterms:abstract>
+		<dcterms:contributor>Adaptive, Inc.</dcterms:contributor>
+		<dcterms:contributor>Bloomberg LP</dcterms:contributor>
+		<dcterms:contributor>Citigroup</dcterms:contributor>
+		<dcterms:contributor>Commodities Futures Trading Commission (CFTC)</dcterms:contributor>
+		<dcterms:contributor>Credit Suisse</dcterms:contributor>
+		<dcterms:contributor>Deutsche Bank</dcterms:contributor>
+		<dcterms:contributor>Exprentis</dcterms:contributor>
+		<dcterms:contributor>Federated Knowledge LLC</dcterms:contributor>
+		<dcterms:contributor>John F. Gemski</dcterms:contributor>
+		<dcterms:contributor>John F. Tierney</dcterms:contributor>
+		<dcterms:contributor>Mizuho Financial Group, Inc.</dcterms:contributor>
+		<dcterms:contributor>Nordea Bank AB</dcterms:contributor>
+		<dcterms:contributor>Office of Financial Research (US Dept of the Treasury)</dcterms:contributor>
+		<dcterms:contributor>Quarule</dcterms:contributor>
+		<dcterms:contributor>State Street Bank and Trust</dcterms:contributor>
+		<dcterms:contributor>Tahoe Blue Ltd</dcterms:contributor>
+		<dcterms:contributor>Thematix Partners LLC</dcterms:contributor>
+		<dcterms:contributor>Wells Fargo Bank, N.A.</dcterms:contributor>
+		<dcterms:contributor>Working Ontologist</dcterms:contributor>
+		<dcterms:contributor>agnos.ai</dcterms:contributor>
+		<dcterms:hasPart rdf:resource="https://spec.edmcouncil.org/fibo/ontology/DER/SecurityBasedDerivatives/EquitySwaps/"/>
+		<dcterms:hasPart rdf:resource="https://spec.edmcouncil.org/fibo/ontology/DER/SecurityBasedDerivatives/SecurityBasedDerivatives/"/>
+		<dcterms:license rdf:datatype="&xsd;anyURI">http://opensource.org/licenses/MIT</dcterms:license>
+		<dcterms:title>FIBO DER Security-based Derivatives Module</dcterms:title>
+		<dcterms:title>Financial Industry Business Ontology (FIBO) Derivatives (DER) Security-based Derivatives Module</dcterms:title>
+		<rdfs:isDefinedBy rdf:resource="https://spec.edmcouncil.org/fibo/ontology/DER/SecurityBasedDerivatives/MetadataDERSecurityBasedDerivatives/"/>
+		<rdfs:seeAlso rdf:datatype="&xsd;anyURI">https://spec.edmcouncil.org/fibo/</rdfs:seeAlso>
+		<cmns-av:copyright>Copyright (c) 2018-2023 EDM Council, Inc.</cmns-av:copyright>
+		<cmns-av:copyright>Copyright (c) 2018-2023 Object Management Group, Inc.</cmns-av:copyright>
+	</owl:NamedIndividual>
+
+</rdf:RDF>

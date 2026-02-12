@@ -1,0 +1,46 @@
+{
+    "@context": {
+        "fibo-fbc-pas-caa": "https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/",
+        "fibo-fnd-pas-ps": "https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/PaymentsAndSchedules/",
+        "fibo-fbc-fct-fse": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/FinancialServicesEntities/",
+        "fibo-fnd-pty-pty": "https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Parties/",
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+        "ZellePayment": {
+            "@id": "fibo-fbc-pas-caa:IndividualTransaction",
+            "rdfs:subClassOf": "fibo-fnd-pas-ps:Payment"
+        },
+        "ZellePayer": "fibo-fnd-pas-ps:Payer",
+        "ZellePayee": "fibo-fnd-pas-ps:Payee",
+        "ZelleService": "fibo-fbc-fct-fse:ElectronicFundsTransferService",
+        "isInstant": {
+            "@id": "fibo-fbc-pas-caa:isInstant",
+            "@type": "xsd:boolean"
+        },
+        "hasZelleAlias": {
+            "@id": "fibo-fbc-pas-caa:hasZelleAlias",
+            "@type": "xsd:string"
+        }
+    },
+    "@graph": [
+        {
+            "@id": "_:z1",
+            "@type": "ZellePayment",
+            "rdfs:label": "Zelle Payment to John Doe",
+            "fibo-fnd-pas-ps:hasPayer": {
+                "@type": "ZellePayer",
+                "hasZelleAlias": "sender@example.com"
+            },
+            "fibo-fnd-pas-ps:hasPayee": {
+                "@type": "ZellePayee",
+                "hasZelleAlias": "555-0199"
+            },
+            "isInstant": true,
+            "fibo-fbc-pas-caa:hasTransactionDate": "2026-02-10",
+            "fibo-fnd-acc-cur:hasMonetaryAmount": {
+                "amount": 50.00,
+                "currency": "USD"
+            }
+        }
+    ]
+}

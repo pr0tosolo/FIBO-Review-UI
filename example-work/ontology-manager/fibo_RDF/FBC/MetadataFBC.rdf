@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE rdf:RDF [
+	<!ENTITY cmns-av "https://www.omg.org/spec/Commons/AnnotationVocabulary/">
+	<!ENTITY dcterms "http://purl.org/dc/terms/">
+	<!ENTITY fibo-fbc-dae-mod "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/MetadataFBCDebtAndEquities/">
+	<!ENTITY fibo-fbc-fct-mod "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/MetadataFBCFunctionalEntities/">
+	<!ENTITY fibo-fbc-fi-mod "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/MetadataFBCFinancialInstruments/">
+	<!ENTITY fibo-fbc-mod "https://spec.edmcouncil.org/fibo/ontology/FBC/MetadataFBC/">
+	<!ENTITY fibo-fbc-pas-mod "https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/MetadataFBCProductsAndServices/">
+	<!ENTITY fibo-fnd-utl-av "https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/">
+	<!ENTITY owl "http://www.w3.org/2002/07/owl#">
+	<!ENTITY rdf "http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+	<!ENTITY rdfs "http://www.w3.org/2000/01/rdf-schema#">
+	<!ENTITY xsd "http://www.w3.org/2001/XMLSchema#">
+]>
+<rdf:RDF xml:base="https://spec.edmcouncil.org/fibo/ontology/FBC/MetadataFBC/"
+	xmlns:cmns-av="https://www.omg.org/spec/Commons/AnnotationVocabulary/"
+	xmlns:dcterms="http://purl.org/dc/terms/"
+	xmlns:fibo-fbc-dae-mod="https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/MetadataFBCDebtAndEquities/"
+	xmlns:fibo-fbc-fct-mod="https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/MetadataFBCFunctionalEntities/"
+	xmlns:fibo-fbc-fi-mod="https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/MetadataFBCFinancialInstruments/"
+	xmlns:fibo-fbc-mod="https://spec.edmcouncil.org/fibo/ontology/FBC/MetadataFBC/"
+	xmlns:fibo-fbc-pas-mod="https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/MetadataFBCProductsAndServices/"
+	xmlns:fibo-fnd-utl-av="https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/"
+	xmlns:owl="http://www.w3.org/2002/07/owl#"
+	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+	xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+	
+	<owl:Ontology rdf:about="https://spec.edmcouncil.org/fibo/ontology/FBC/MetadataFBC/">
+		<rdfs:label>Metadata about the EDMC-FIBO Financial Business and Commerce (FBC) Domain</rdfs:label>
+		<dcterms:abstract>This ontology provides metadata about the FIBO Financial Business and Commerce (FBC) Domain, which covers business concepts that are common to common to a number of finance domain areas, such as loans, securities, and corporate actions, including products and services, financial intermediaries, registrars and regulators, and financial instruments and products.</dcterms:abstract>
+		<dcterms:issued rdf:datatype="&xsd;dateTime">2015-08-13T18:00:00</dcterms:issued>
+		<dcterms:license rdf:datatype="&xsd;anyURI">http://opensource.org/licenses/MIT</dcterms:license>
+		<dcterms:modified rdf:datatype="&xsd;dateTime">2023-01-30T18:00:00</dcterms:modified>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/DebtAndEquities/MetadataFBCDebtAndEquities/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FinancialInstruments/MetadataFBCFinancialInstruments/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/FunctionalEntities/MetadataFBCFunctionalEntities/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/ProductsAndServices/MetadataFBCProductsAndServices/"/>
+		<owl:imports rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FND/Utilities/AnnotationVocabulary/"/>
+		<owl:imports rdf:resource="https://www.omg.org/spec/Commons/AnnotationVocabulary/"/>
+		<owl:versionIRI rdf:resource="https://spec.edmcouncil.org/fibo/ontology/master/2025Q4/FBC/MetadataFBC/"/>
+		<cmns-av:copyright>Copyright (c) 2015-2023 EDM Council, Inc.</cmns-av:copyright>
+		<cmns-av:copyright>Copyright (c) 2015-2023 Object Management Group, Inc.</cmns-av:copyright>
+	</owl:Ontology>
+	
+	<owl:NamedIndividual rdf:about="&fibo-fbc-mod;FBCDomain">
+		<rdf:type rdf:resource="&fibo-fnd-utl-av;Module"/>
+		<rdfs:label>financial business and commerce domain</rdfs:label>
+		<dcterms:abstract>The financial business and commerce domain covers business concepts that are common to common to a number of finance areas, such as loans, securities, and corporate actions, including products and services, financial intermediaries, registrars and regulators, and financial instruments and products.</dcterms:abstract>
+		<dcterms:contributor>Adaptive, Inc.</dcterms:contributor>
+		<dcterms:contributor>Bloomberg LP</dcterms:contributor>
+		<dcterms:contributor>Capacity Post, Inc.</dcterms:contributor>
+		<dcterms:contributor>Citigroup</dcterms:contributor>
+		<dcterms:contributor>Credit Suisse</dcterms:contributor>
+		<dcterms:contributor>Dassault Systemes / No Magic</dcterms:contributor>
+		<dcterms:contributor>Deutsche Bank</dcterms:contributor>
+		<dcterms:contributor>Exprentis</dcterms:contributor>
+		<dcterms:contributor>Federated Knowledge LLC</dcterms:contributor>
+		<dcterms:contributor>John F. Gemski</dcterms:contributor>
+		<dcterms:contributor>Nordea Bank AB</dcterms:contributor>
+		<dcterms:contributor>Office of Financial Research (US Dept of the Treasury)</dcterms:contributor>
+		<dcterms:contributor>Pinnacle Bank (Morgan Hill, California)</dcterms:contributor>
+		<dcterms:contributor>Quarule</dcterms:contributor>
+		<dcterms:contributor>State Street Bank and Trust</dcterms:contributor>
+		<dcterms:contributor>Statistics Canada</dcterms:contributor>
+		<dcterms:contributor>Tahoe Blue Ltd</dcterms:contributor>
+		<dcterms:contributor>Thematix Partners LLC</dcterms:contributor>
+		<dcterms:contributor>Wells Fargo</dcterms:contributor>
+		<dcterms:contributor>agnos.ai UK Ltd.</dcterms:contributor>
+		<dcterms:creator rdf:datatype="&xsd;anyURI">https://wiki.edmcouncil.org/pages/viewpage.action?pageId=786677</dcterms:creator>
+		<dcterms:hasPart rdf:resource="&fibo-fbc-dae-mod;DebtAndEquitiesModule"/>
+		<dcterms:hasPart rdf:resource="&fibo-fbc-fi-mod;FinancialInstrumentsModule"/>
+		<dcterms:hasPart rdf:resource="&fibo-fbc-fct-mod;FunctionalEntitiesModule"/>
+		<dcterms:hasPart rdf:resource="&fibo-fbc-pas-mod;FBCProductsAndServicesModule"/>
+		<dcterms:license rdf:datatype="&xsd;anyURI">http://opensource.org/licenses/MIT</dcterms:license>
+		<dcterms:title>EDMC Financial Industry Business Ontology (FIBO) Financial Business and Commerce (FBC) Domain</dcterms:title>
+		<dcterms:title>FIBO FBC Domain</dcterms:title>
+		<rdfs:isDefinedBy rdf:resource="https://spec.edmcouncil.org/fibo/ontology/FBC/MetadataFBC/"/>
+		<rdfs:seeAlso rdf:resource="https://spec.edmcouncil.org/fibo/"/>
+		<cmns-av:copyright>Copyright (c) 2015-2023 EDM Council, Inc.</cmns-av:copyright>
+		<cmns-av:copyright>Copyright (c) 2015-2023 Object Management Group, Inc.</cmns-av:copyright>
+	</owl:NamedIndividual>
+
+</rdf:RDF>

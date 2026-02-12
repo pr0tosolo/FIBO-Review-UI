@@ -1,0 +1,61 @@
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix rml: <http://semweb.mmlab.be/ns/rml#> .
+@prefix ql: <http://semweb.mmlab.be/ns/ql#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix chase-pay: <https://example.com/ontology/chase/payments#> .
+@prefix ex: <http://example.com/> .
+
+# ==============================================================================
+# RML Mapping for 'Zelle Limits' Feature Hydration
+# Source: SQL Query to Core Data Lake
+# Target: Redis JSON Envelope
+# ==============================================================================
+
+<#ZelleLimitsMapping>
+  a rr:TriplesMap ;
+  
+  # 1. Logical Source (SQL Query)
+  rml:logicalSource [
+    rml:source <#DB_Source> ;
+    rml:referenceFormulation ql:JSON ; # Assuming the SQL result is transformed to JSON first, or use R2RML for direct DB
+    rml:iterator "$.zelle_profiles[*]"
+  ] ;
+
+  # 2. Subject Map (The Memory Section)
+  rr:subjectMap [
+    rr:template "cust:{customer_id}:mem:payments:zelle:limits:v1" ;
+    rr:class chase-pay:MemorySection
+  ] ;
+
+  # 3. Predicate Object Maps
+
+  # Section Metadata
+  rr:predicateObjectMap [
+    rr:predicate chase-pay:sectionId ;
+    rr:objectMap [ rr:template "zelle:limits" ]
+  ] ;
+
+  rr:predicateObjectMap [
+    rr:predicate chase-pay:generatedAt ;
+    rr:objectMap [ rr:reference "generation_timestamp" ; rr:datatype xsd:dateTime ]
+  ] ;
+
+  rr:predicateObjectMap [
+    rr:predicate chase-pay:ttlSeconds ;
+    rr:objectMap [ rr:constant 3600 ; rr:datatype xsd:integer ]
+  ] ;
+
+  # Data Payload (Constructing the JSON blob for Redis)
+  rr:predicateObjectMap [
+    rr:predicate chase-pay:hasDataPayload ;
+    rr:objectMap [
+      rr:template "{\"daily_limit\": {daily_limit}, \"remaining\": {remaining_limit}, \"min_txn\": {min_txn}}" ;
+      rr:termType rr:Literal
+    ]
+  ] .
+
+<#DB_Source>
+  a rml:DatabaseSource ;
+  rml:connectionString "jdbc:postgresql://datalake:5432/core" ;
+  # Critical for Scale: Parameterized query to fetch ONLY the specific customer's data data
+  rml:query "SELECT daily_limit, remaining_limit, min_txn, NOW() as generation_timestamp FROM zelle_profiles WHERE customer_id = {customer_id} AND active = true" .

@@ -1,0 +1,294 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix biz:  <https://example.com/ontology/biz#> .
+@prefix ops:  <https://example.com/ontology/ops#> .
+@prefix mem:  <https://example.com/ontology/mem#> .
+@prefix dprod: <https://example.com/ontology/dprod#> .
+@prefix rml:  <http://semweb.mmlab.be/ns/rml#> .
+@prefix rr:   <http://www.w3.org/ns/r2rml#> .
+
+#################################################################
+# 1) Business hierarchy: Payments (LoB) > Zelle (Product) > Features > Terms
+#################################################################
+
+biz:PaymentsLoB a biz:LineOfBusiness ;
+  rdfs:label "Payments" ;
+  biz:hasProduct biz:ZelleProduct ;
+  biz:hasProduct biz:BillPayProduct ;
+  biz:hasProduct biz:AccountTransfersProduct .
+
+biz:ZelleProduct a biz:Product ;
+  rdfs:label "Zelle" ;
+  biz:hasFeature biz:ZelleSendInstructionFeature ;
+  biz:hasFeature biz:ZelleLimitsFeature .
+
+biz:BillPayProduct a biz:Product ;
+  rdfs:label "Bill Pay" ;
+  biz:hasFeature biz:BillPayInstructionFeature ;
+  biz:hasFeature biz:BillPayPayeesDueFeature .
+
+biz:AccountTransfersProduct a biz:Product ;
+  rdfs:label "Account Transfers" ;
+  biz:hasFeature biz:AccountTransferInstructionFeature ;
+  biz:hasFeature biz:EligibleAccountsFeature .
+
+# Features (concept layer)
+biz:ZelleSendInstructionFeature a biz:Feature ; rdfs:label "ZelleSendInstruction" .
+biz:ZelleLimitsFeature          a biz:Feature ; rdfs:label "ZelleLimits" .
+biz:BillPayInstructionFeature   a biz:Feature ; rdfs:label "BillPayInstruction" .
+biz:BillPayPayeesDueFeature     a biz:Feature ; rdfs:label "BillPayPayeesDue" .
+biz:AccountTransferInstructionFeature a biz:Feature ; rdfs:label "AccountTransferInstruction" .
+biz:EligibleAccountsFeature     a biz:Feature ; rdfs:label "EligibleAccountsForTransfer" .
+
+# Terms (business meaning)
+biz:RecipientTerm a biz:Term ; rdfs:label "Recipient" .
+biz:PayeeTerm     a biz:Term ; rdfs:label "Payee" .
+biz:PayerTerm     a biz:Term ; rdfs:label "Payer" .
+biz:DailyLimitTerm a biz:Term ; rdfs:label "Daily Limit" .
+biz:MinAmountTerm  a biz:Term ; rdfs:label "Minimum Amount" .
+biz:MemoTerm       a biz:Term ; rdfs:label "Memo/Message" .
+biz:DueDateTerm    a biz:Term ; rdfs:label "Due Date" .
+biz:AmountDueTerm  a biz:Term ; rdfs:label "Amount Due" .
+biz:AccountTerm    a biz:Term ; rdfs:label "Account" .
+biz:BalanceTerm    a biz:Term ; rdfs:label "Balance" .
+
+# Feature -> Terms
+biz:ZelleSendInstructionFeature biz:hasTerm biz:RecipientTerm, biz:PayerTerm, biz:MemoTerm .
+biz:ZelleLimitsFeature biz:hasTerm biz:DailyLimitTerm, biz:MinAmountTerm .
+biz:BillPayInstructionFeature biz:hasTerm biz:PayeeTerm, biz:PayerTerm, biz:MemoTerm .
+biz:BillPayPayeesDueFeature biz:hasTerm biz:PayeeTerm, biz:DueDateTerm, biz:AmountDueTerm .
+biz:EligibleAccountsFeature biz:hasTerm biz:AccountTerm, biz:BalanceTerm .
+
+#################################################################
+# 2) Operational layer: FeatureKnowledgePacks, mappings, sources, datasets
+#################################################################
+
+# --- Zelle Limits Knowledge Pack ---
+ops:ZelleLimitsKP a ops:FeatureKnowledgePack ;
+  rdfs:label "Zelle Limits Knowledge Pack" ;
+  ops:generatedAt "2026-01-17T13:00:00-05:00"^^xsd:dateTime ;
+  ops:hasMapping ops:ZelleLimitsRML ;
+  ops:hasLogicalSource ops:ZelleLimitsLogicalSource ;
+  ops:outputDataset ops:ZelleLimitsDataset .
+
+biz:ZelleLimitsFeature ops:hasKnowledgePack ops:ZelleLimitsKP .
+
+ops:ZelleLimitsRML a ops:MappingSpec ;
+  rdfs:label "RML Mapping for Zelle Limits" .
+
+ops:ZelleLimitsLogicalSource a ops:LogicalSource ;
+  rdfs:label "LogicalSource: Zelle Limits API" ;
+  ops:source ops:ZelleLimitsHttpSource ;
+  ops:referenceFormulation "JSONPath" ;
+  ops:iterator "$.limits" .
+
+ops:ZelleLimitsHttpSource a ops:DirectHttpRequestSource ;
+  rdfs:label "Zelle Limits Service Endpoint" ;
+  ops:system "zelle_platform" ;
+  ops:endpoint "/zelle/limits" ;
+  ops:httpMethod "GET" ;
+  ops:slaMs 300 ;
+  ops:latencyClass ops:hot .
+
+ops:ZelleLimitsDataset a ops:Dataset ;
+  rdfs:label "dataset.zelle_limits_v" ;
+  ops:inSource ops:ZelleLimitsHttpSource .
+
+# Physicalization examples (terms -> elements -> dataset)
+ops:ZelleDailyLimitElement a ops:DataElement ; rdfs:label "daily_limit_usd" ;
+  ops:inDataset ops:ZelleLimitsDataset .
+ops:ZelleMinAmountElement a ops:DataElement ; rdfs:label "min_amount_usd" ;
+  ops:inDataset ops:ZelleLimitsDataset .
+
+biz:DailyLimitTerm ops:hasPhysical ops:ZelleDailyLimitElement .
+biz:MinAmountTerm  ops:hasPhysical ops:ZelleMinAmountElement .
+
+# --- Transfers Eligible Accounts Knowledge Pack ---
+ops:EligibleAccountsKP a ops:FeatureKnowledgePack ;
+  rdfs:label "Eligible Accounts (Transfers) Knowledge Pack" ;
+  ops:generatedAt "2026-01-17T13:00:00-05:00"^^xsd:dateTime ;
+  ops:hasMapping ops:EligibleAccountsRML ;
+  ops:hasLogicalSource ops:EligibleAccountsLogicalSource ;
+  ops:outputDataset ops:EligibleAccountsDataset .
+
+biz:EligibleAccountsFeature ops:hasKnowledgePack ops:EligibleAccountsKP .
+
+ops:EligibleAccountsRML a ops:MappingSpec ; rdfs:label "RML Mapping for Eligible Accounts" .
+
+ops:EligibleAccountsLogicalSource a ops:LogicalSource ;
+  rdfs:label "LogicalSource: Core Banking Accounts View" ;
+  ops:source ops:CoreBankingDbSource ;
+  ops:referenceFormulation "SQL" ;
+  ops:iterator "N/A" .
+
+ops:CoreBankingDbSource a ops:DatabaseSource ;
+  rdfs:label "Core Banking DB Source" ;
+  ops:system "core_banking" ;
+  ops:connectionString "jdbc:snowflake://<acct>/<db>/<schema>" ;
+  ops:query "select account_id, display_name, balance_usd, eligible_to_transfer from core.accounts_v where customer_id = :customer_id" ;
+  ops:slaMs 250 ;
+  ops:latencyClass ops:hot .
+
+ops:EligibleAccountsDataset a ops:Dataset ;
+  rdfs:label "dataset.eligible_accounts_v" ;
+  ops:inSource ops:CoreBankingDbSource .
+
+ops:AccountIdElement a ops:DataElement ; rdfs:label "account_id" ; ops:inDataset ops:EligibleAccountsDataset .
+ops:BalanceElement   a ops:DataElement ; rdfs:label "balance_usd" ; ops:inDataset ops:EligibleAccountsDataset .
+
+biz:AccountTerm ops:hasPhysical ops:AccountIdElement .
+biz:BalanceTerm ops:hasPhysical ops:BalanceElement .
+
+# --- BillPay Payees Due Knowledge Pack ---
+ops:BillPayDueKP a ops:FeatureKnowledgePack ;
+  rdfs:label "Bill Pay Payees Due Knowledge Pack" ;
+  ops:generatedAt "2026-01-17T13:00:00-05:00"^^xsd:dateTime ;
+  ops:hasMapping ops:BillPayDueRML ;
+  ops:hasLogicalSource ops:BillPayDueLogicalSource ;
+  ops:outputDataset ops:BillPayDueDataset .
+
+biz:BillPayPayeesDueFeature ops:hasKnowledgePack ops:BillPayDueKP .
+
+ops:BillPayDueRML a ops:MappingSpec ; rdfs:label "RML Mapping for Payees Due" .
+
+ops:BillPayDueLogicalSource a ops:LogicalSource ;
+  rdfs:label "LogicalSource: BillPay Due Items" ;
+  ops:source ops:BillPayDbSource ;
+  ops:referenceFormulation "SQL" ;
+  ops:iterator "N/A" .
+
+ops:BillPayDbSource a ops:DatabaseSource ;
+  rdfs:label "BillPay DB Source" ;
+  ops:system "billpay" ;
+  ops:connectionString "jdbc:snowflake://<acct>/<db>/<schema>" ;
+  ops:query "select payee_id, payee_name, amount_due_usd, due_date from billpay.payees_due_v where customer_id = :customer_id" ;
+  ops:slaMs 800 ;
+  ops:latencyClass ops:warm .
+
+ops:BillPayDueDataset a ops:Dataset ;
+  rdfs:label "dataset.billpay_due_v" ;
+  ops:inSource ops:BillPayDbSource .
+
+ops:DueDateElement a ops:DataElement ; rdfs:label "due_date" ; ops:inDataset ops:BillPayDueDataset .
+ops:AmountDueElement a ops:DataElement ; rdfs:label "amount_due_usd" ; ops:inDataset ops:BillPayDueDataset .
+
+biz:DueDateTerm ops:hasPhysical ops:DueDateElement .
+biz:AmountDueTerm ops:hasPhysical ops:AmountDueElement .
+
+#################################################################
+# 3) Memory bundling: MemoryConfig -> sections -> TTL policies
+#################################################################
+
+mem:PaymentsAppMemoryConfig a mem:MemoryConfig ;
+  rdfs:label "Payments App MemoryConfig" ;
+  mem:hasSection mem:ZelleLimitsSection ;
+  mem:hasSection mem:TransfersEligibleAccountsSection ;
+  mem:hasSection mem:BillPayPayeesDueSection ;
+  mem:hasSection mem:ZelleRecipientsSection .
+
+# TTL Policies (hot/warm/cold)
+mem:TTL_ZelleLimits_Hot a mem:HotTTLPolicy ;
+  rdfs:label "TTL Policy: Zelle Limits (hot)" ;
+  mem:ttlSeconds 3600 ;
+  mem:maxStaleSeconds 30 ;
+  mem:refreshMode mem:lazy ;
+  mem:refreshTrigger mem:on_access .
+
+mem:TTL_EligibleAccounts_Hot a mem:HotTTLPolicy ;
+  rdfs:label "TTL Policy: Eligible Accounts (hot)" ;
+  mem:ttlSeconds 300 ;
+  mem:maxStaleSeconds 60 ;
+  mem:refreshMode mem:lazy ;
+  mem:refreshTrigger mem:on_access .
+
+mem:TTL_BillPayDue_Warm a mem:WarmTTLPolicy ;
+  rdfs:label "TTL Policy: BillPay Payees Due (warm)" ;
+  mem:ttlSeconds 14400 ;
+  mem:maxStaleSeconds 3600 ;
+  mem:refreshMode mem:lazy ;
+  mem:refreshTrigger mem:on_expiry .
+
+mem:TTL_ZelleRecipients_Cold a mem:ColdTTLPolicy ;
+  rdfs:label "TTL Policy: Zelle Recipients (cold)" ;
+  mem:ttlSeconds 604800 ;
+  mem:maxStaleSeconds 86400 ;
+  mem:refreshMode mem:on_demand ;
+  mem:refreshTrigger mem:on_event .
+
+# Sections (each references a KnowledgePack and carries TTL + SLA + latency)
+mem:ZelleLimitsSection a mem:MemorySection ;
+  mem:sectionId "zelle.limits" ;
+  mem:forKnowledgePack ops:ZelleLimitsKP ;
+  mem:hasTTLPolicy mem:TTL_ZelleLimits_Hot ;
+  mem:schemaVersion "v1" ;
+  mem:etag "sha256:8e1c...mock" ;
+  mem:stableURI "urn:chase:mem:payments:zelle:limits"^^xsd:anyURI ;
+  mem:generatedAt "2026-01-17T13:01:00-05:00"^^xsd:dateTime ;
+  mem:slaMs 300 ;
+  mem:latencyClass ops:hot ;
+  mem:data "{\"min_amount_usd\":1.00,\"per_recipient_daily_limit_usd\":5000.00,\"memo_max_len\":140}" .
+
+mem:TransfersEligibleAccountsSection a mem:MemorySection ;
+  mem:sectionId "transfer.accounts" ;
+  mem:forKnowledgePack ops:EligibleAccountsKP ;
+  mem:hasTTLPolicy mem:TTL_EligibleAccounts_Hot ;
+  mem:schemaVersion "v1" ;
+  mem:etag "sha256:44aa...mock" ;
+  mem:stableURI "urn:chase:mem:payments:transfer:accounts"^^xsd:anyURI ;
+  mem:generatedAt "2026-01-17T13:01:10-05:00"^^xsd:dateTime ;
+  mem:slaMs 250 ;
+  mem:latencyClass ops:hot ;
+  mem:data "{\"from_accounts\":[{\"id\":\"...6293\",\"balance_usd\":7168.79}],\"to_accounts\":[{\"id\":\"...2862\"}],\"note_max_len\":32}" .
+
+mem:BillPayPayeesDueSection a mem:MemorySection ;
+  mem:sectionId "billpay.payees_due" ;
+  mem:forKnowledgePack ops:BillPayDueKP ;
+  mem:hasTTLPolicy mem:TTL_BillPayDue_Warm ;
+  mem:schemaVersion "v1" ;
+  mem:etag "sha256:c02f...mock" ;
+  mem:stableURI "urn:chase:mem:payments:billpay:payees_due"^^xsd:anyURI ;
+  mem:generatedAt "2026-01-17T13:02:00-05:00"^^xsd:dateTime ;
+  mem:slaMs 800 ;
+  mem:latencyClass ops:warm ;
+  mem:data "{\"payees\":[{\"payee_id\":\"cc_3818\",\"amount_due_usd\":90.00,\"due_date\":\"2026-01-16\"}]}" .
+
+# A cold section example (recipient profile changes rarely; refreshed by event)
+ops:ZelleRecipientsKP a ops:FeatureKnowledgePack ;
+  rdfs:label "Zelle Recipients Knowledge Pack" ;
+  ops:generatedAt "2026-01-17T13:00:00-05:00"^^xsd:dateTime ;
+  ops:hasLogicalSource ops:ZelleRecipientsLogicalSource ;
+  ops:outputDataset ops:ZelleRecipientsDataset .
+
+biz:ZelleSendInstructionFeature ops:hasKnowledgePack ops:ZelleRecipientsKP .
+
+ops:ZelleRecipientsLogicalSource a ops:LogicalSource ;
+  rdfs:label "LogicalSource: Zelle Recipients API" ;
+  ops:source ops:ZelleRecipientsHttpSource ;
+  ops:referenceFormulation "JSONPath" ;
+  ops:iterator "$.recipients[*]" .
+
+ops:ZelleRecipientsHttpSource a ops:DirectHttpRequestSource ;
+  rdfs:label "Zelle Recipients Service Endpoint" ;
+  ops:system "zelle_platform" ;
+  ops:endpoint "/zelle/recipients" ;
+  ops:httpMethod "GET" ;
+  ops:slaMs 600 ;
+  ops:latencyClass ops:cold .
+
+ops:ZelleRecipientsDataset a ops:Dataset ;
+  rdfs:label "dataset.zelle_recipients_v" ;
+  ops:inSource ops:ZelleRecipientsHttpSource .
+
+mem:ZelleRecipientsSection a mem:MemorySection ;
+  mem:sectionId "zelle.recipients" ;
+  mem:forKnowledgePack ops:ZelleRecipientsKP ;
+  mem:hasTTLPolicy mem:TTL_ZelleRecipients_Cold ;
+  mem:schemaVersion "v1" ;
+  mem:etag "sha256:9abc...mock" ;
+  mem:stableURI "urn:chase:mem:payments:zelle:recipients"^^xsd:anyURI ;
+  mem:generatedAt "2026-01-17T13:05:00-05:00"^^xsd:dateTime ;
+  mem:slaMs 600 ;
+  mem:latencyClass ops:cold ;
+  mem:data "{\"recipients\":[{\"recipient_id\":\"lucia_929\",\"phone\":\"+19295716337\",\"enrolled\":true}]}" .

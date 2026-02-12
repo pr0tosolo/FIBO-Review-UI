@@ -1,0 +1,246 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix biz:  <https://example.com/ontology/biz#> .
+@prefix ops:  <https://example.com/ontology/ops#> .
+@prefix mem:  <https://example.com/ontology/mem#> .
+
+@prefix dprod: <https://example.com/ontology/dprod#> .
+@prefix rml:  <http://semweb.mmlab.be/ns/rml#> .
+@prefix rr:   <http://www.w3.org/ns/r2rml#> .
+
+#################################################################
+# Ontology header
+#################################################################
+
+biz:PaymentsOntology a owl:Ontology ;
+  rdfs:label "Payments Product/Feature Ontology + Context + Memory TTL" ;
+  rdfs:comment "Structured hierarchy: LineOfBusiness > Product > Feature > Term (core). Operational context and memory TTL modeled separately." .
+
+#################################################################
+# 1) Core business hierarchy (NO TTL here)
+#################################################################
+
+biz:LineOfBusiness a owl:Class ; rdfs:label "Line of Business" .
+biz:Product        a owl:Class ; rdfs:label "Product (Subdomain)" .
+biz:Feature        a owl:Class ; rdfs:label "Feature (Concept)" .
+biz:Term           a owl:Class ; rdfs:label "Business Term" .
+biz:Policy         a owl:Class ; rdfs:label "Business Policy" .
+
+biz:hasProduct a owl:ObjectProperty ;
+  rdfs:domain biz:LineOfBusiness ; rdfs:range biz:Product ;
+  rdfs:label "hasProduct" .
+
+biz:hasFeature a owl:ObjectProperty ;
+  rdfs:domain biz:Product ; rdfs:range biz:Feature ;
+  rdfs:label "hasFeature" .
+
+biz:hasTerm a owl:ObjectProperty ;
+  rdfs:domain biz:Feature ; rdfs:range biz:Term ;
+  rdfs:label "hasTerm" .
+
+biz:governedByPolicy a owl:ObjectProperty ;
+  rdfs:domain biz:Feature ; rdfs:range biz:Policy ;
+  rdfs:label "governedByPolicy" .
+
+biz:equivalentTo a owl:ObjectProperty ;
+  rdfs:domain biz:Term ; rdfs:range biz:Term ;
+  rdfs:label "equivalentTo (cross-ontology)" .
+
+#################################################################
+# 2) Operational context (FeatureKnowledgePack, data access, mapping)
+#################################################################
+
+ops:FeatureKnowledgePack a owl:Class ;
+  rdfs:label "Feature Knowledge Pack (FeatureContext)" ;
+  rdfs:comment "All data + knowledge to understand/execute a feature, including mappings and sources." .
+
+ops:MappingSpec a owl:Class ; rdfs:label "Mapping Specification" .
+ops:LogicalSource a owl:Class ; rdfs:label "Logical Source (RML logical source wrapper)" .
+
+ops:DataElement a owl:Class ; rdfs:label "Data Element (physical field/attribute)" .
+ops:Dataset     a owl:Class ; rdfs:label "Dataset (table/view/endpoint result)" .
+
+ops:Source a owl:Class ; rdfs:label "Abstract Source" .
+ops:DatabaseSource a owl:Class ; rdfs:subClassOf ops:Source ; rdfs:label "Database Source" .
+ops:DirectHttpRequestSource a owl:Class ; rdfs:subClassOf ops:Source ; rdfs:label "Direct HTTP Request Source" .
+
+ops:LatencyClass a owl:Class ; rdfs:label "Latency Class" .
+ops:hot  a ops:LatencyClass ; rdfs:label "hot" .
+ops:warm a ops:LatencyClass ; rdfs:label "warm" .
+ops:cold a ops:LatencyClass ; rdfs:label "cold" .
+
+# Feature -> Knowledge Pack
+ops:hasKnowledgePack a owl:ObjectProperty ;
+  rdfs:domain biz:Feature ; rdfs:range ops:FeatureKnowledgePack ;
+  rdfs:label "hasKnowledgePack" .
+
+# Knowledge Pack -> mapping/source/output
+ops:hasMapping a owl:ObjectProperty ;
+  rdfs:domain ops:FeatureKnowledgePack ; rdfs:range ops:MappingSpec ;
+  rdfs:label "hasMapping" .
+
+ops:hasLogicalSource a owl:ObjectProperty ;
+  rdfs:domain ops:FeatureKnowledgePack ; rdfs:range ops:LogicalSource ;
+  rdfs:label "hasLogicalSource" .
+
+ops:outputDataset a owl:ObjectProperty ;
+  rdfs:domain ops:FeatureKnowledgePack ; rdfs:range ops:Dataset ;
+  rdfs:label "outputDataset" .
+
+ops:generatedAt a owl:DatatypeProperty ;
+  rdfs:domain ops:FeatureKnowledgePack ; rdfs:range xsd:dateTime ;
+  rdfs:label "generatedAt" .
+
+# LogicalSource details (aligned with RML concepts)
+ops:source a owl:ObjectProperty ;
+  rdfs:domain ops:LogicalSource ; rdfs:range ops:Source ;
+  rdfs:label "source" .
+
+ops:referenceFormulation a owl:DatatypeProperty ;
+  rdfs:domain ops:LogicalSource ; rdfs:range xsd:string ;
+  rdfs:label "referenceFormulation" .
+
+ops:iterator a owl:DatatypeProperty ;
+  rdfs:domain ops:LogicalSource ; rdfs:range xsd:string ;
+  rdfs:label "iterator" .
+
+ops:slaMs a owl:DatatypeProperty ;
+  rdfs:domain ops:Source ; rdfs:range xsd:integer ;
+  rdfs:label "slaMs" .
+
+ops:latencyClass a owl:ObjectProperty ;
+  rdfs:domain ops:Source ; rdfs:range ops:LatencyClass ;
+  rdfs:label "latencyClass" .
+
+ops:system a owl:DatatypeProperty ;
+  rdfs:domain ops:Source ; rdfs:range xsd:string ;
+  rdfs:label "system" .
+
+# DB + HTTP source specifics
+ops:connectionString a owl:DatatypeProperty ;
+  rdfs:domain ops:DatabaseSource ; rdfs:range xsd:string ;
+  rdfs:label "connectionString" .
+
+ops:query a owl:DatatypeProperty ;
+  rdfs:domain ops:DatabaseSource ; rdfs:range xsd:string ;
+  rdfs:label "query" .
+
+ops:endpoint a owl:DatatypeProperty ;
+  rdfs:domain ops:DirectHttpRequestSource ; rdfs:range xsd:string ;
+  rdfs:label "endpoint" .
+
+ops:httpMethod a owl:DatatypeProperty ;
+  rdfs:domain ops:DirectHttpRequestSource ; rdfs:range xsd:string ;
+  rdfs:label "httpMethod" .
+
+# Physicalization chain
+ops:hasPhysical a owl:ObjectProperty ;
+  rdfs:domain biz:Term ; rdfs:range ops:DataElement ;
+  rdfs:label "hasPhysical" .
+
+ops:inDataset a owl:ObjectProperty ;
+  rdfs:domain ops:DataElement ; rdfs:range ops:Dataset ;
+  rdfs:label "inDataset" .
+
+ops:inSource a owl:ObjectProperty ;
+  rdfs:domain ops:Dataset ; rdfs:range ops:Source ;
+  rdfs:label "inSource" .
+
+#################################################################
+# 3) Memory bundling + TTL (agents/applications)
+#################################################################
+
+dprod:DataProduct a owl:Class ; rdfs:label "DataProduct" .
+
+mem:MemoryConfig a owl:Class ;
+  rdfs:subClassOf dprod:DataProduct ;
+  rdfs:label "MemoryConfig (DataProduct)" ;
+  rdfs:comment "Configuration describing how an app/use case bundles FeatureKnowledgePacks into sections." .
+
+mem:MemorySection a owl:Class ;
+  rdfs:label "MemorySection" ;
+  rdfs:comment "A materialized slice of context/data with TTL, schema version, etag, stable URI, etc." .
+
+mem:TTLPolicy a owl:Class ; rdfs:label "TTLPolicy" .
+mem:HotTTLPolicy  a owl:Class ; rdfs:subClassOf mem:TTLPolicy ; rdfs:label "HotTTLPolicy" .
+mem:WarmTTLPolicy a owl:Class ; rdfs:subClassOf mem:TTLPolicy ; rdfs:label "WarmTTLPolicy" .
+mem:ColdTTLPolicy a owl:Class ; rdfs:subClassOf mem:TTLPolicy ; rdfs:label "ColdTTLPolicy" .
+
+mem:RefreshMode a owl:Class ; rdfs:label "RefreshMode" .
+mem:eager    a mem:RefreshMode ; rdfs:label "eager" .
+mem:lazy     a mem:RefreshMode ; rdfs:label "lazy" .
+mem:on_demand a mem:RefreshMode ; rdfs:label "on_demand" .
+
+mem:RefreshTrigger a owl:Class ; rdfs:label "RefreshTrigger" .
+mem:on_expiry a mem:RefreshTrigger ; rdfs:label "on_expiry" .
+mem:on_access a mem:RefreshTrigger ; rdfs:label "on_access" .
+mem:on_event  a mem:RefreshTrigger ; rdfs:label "on_event" .
+
+# MemoryConfig -> sections
+mem:hasSection a owl:ObjectProperty ;
+  rdfs:domain mem:MemoryConfig ; rdfs:range mem:MemorySection ;
+  rdfs:label "hasSection" .
+
+# Section -> knowledge pack
+mem:forKnowledgePack a owl:ObjectProperty ;
+  rdfs:domain mem:MemorySection ; rdfs:range ops:FeatureKnowledgePack ;
+  rdfs:label "forKnowledgePack" .
+
+# Section -> TTL policy
+mem:hasTTLPolicy a owl:ObjectProperty ;
+  rdfs:domain mem:MemorySection ; rdfs:range mem:TTLPolicy ;
+  rdfs:label "hasTTLPolicy" .
+
+# TTL policy attributes
+mem:ttlSeconds a owl:DatatypeProperty ;
+  rdfs:domain mem:TTLPolicy ; rdfs:range xsd:integer ;
+  rdfs:label "ttlSeconds" .
+
+mem:maxStaleSeconds a owl:DatatypeProperty ;
+  rdfs:domain mem:TTLPolicy ; rdfs:range xsd:integer ;
+  rdfs:label "maxStaleSeconds" .
+
+mem:refreshMode a owl:ObjectProperty ;
+  rdfs:domain mem:TTLPolicy ; rdfs:range mem:RefreshMode ;
+  rdfs:label "refreshMode" .
+
+mem:refreshTrigger a owl:ObjectProperty ;
+  rdfs:domain mem:TTLPolicy ; rdfs:range mem:RefreshTrigger ;
+  rdfs:label "refreshTrigger" .
+
+# Section metadata
+mem:sectionId a owl:DatatypeProperty ;
+  rdfs:domain mem:MemorySection ; rdfs:range xsd:string ;
+  rdfs:label "sectionId" .
+
+mem:schemaVersion a owl:DatatypeProperty ;
+  rdfs:domain mem:MemorySection ; rdfs:range xsd:string ;
+  rdfs:label "schemaVersion" .
+
+mem:etag a owl:DatatypeProperty ;
+  rdfs:domain mem:MemorySection ; rdfs:range xsd:string ;
+  rdfs:label "etag" .
+
+mem:stableURI a owl:DatatypeProperty ;
+  rdfs:domain mem:MemorySection ; rdfs:range xsd:anyURI ;
+  rdfs:label "stableURI" .
+
+mem:generatedAt a owl:DatatypeProperty ;
+  rdfs:domain mem:MemorySection ; rdfs:range xsd:dateTime ;
+  rdfs:label "generatedAt" .
+
+mem:slaMs a owl:DatatypeProperty ;
+  rdfs:domain mem:MemorySection ; rdfs:range xsd:integer ;
+  rdfs:label "slaMs" .
+
+mem:latencyClass a owl:ObjectProperty ;
+  rdfs:domain mem:MemorySection ; rdfs:range ops:LatencyClass ;
+  rdfs:label "latencyClass" .
+
+mem:data a owl:DatatypeProperty ;
+  rdfs:domain mem:MemorySection ; rdfs:range xsd:string ;
+  rdfs:comment "Materialized data payload (often stored externally; may be JSON string or pointer)." ;
+  rdfs:label "data" .

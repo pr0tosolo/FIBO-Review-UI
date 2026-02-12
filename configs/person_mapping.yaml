@@ -1,0 +1,29 @@
+# R2RML Mapping: FND/AgentsAndPeople/People -> DuckDB customers table
+# Maps the FIBO Person ClassConcept to physical customer data.
+#
+# Graph path:
+#   Person --[has date of birth]--> DateOfBirth
+#   Person --[has point of contact]--> Contact
+
+triples_map_uri: "urn:mapping:person"
+label: "Person Mapping"
+source_type: duckdb
+connection_string: "seed/agent_config.duckdb"
+sql_query: "SELECT id, first_name, last_name, date_of_birth, email, phone, address FROM customers WHERE id = :id"
+subject_class_uri: "https://spec.edmcouncil.org/fibo/vocabulary/FND/AgentsAndPeople/People/Person"
+subject_template: "urn:fibo:person:{id}"
+sla_ms: 50
+latency_class: hot
+
+column_mappings:
+  - property_concept_uri: "https://spec.edmcouncil.org/fibo/vocabulary/FND/AgentsAndPeople/People/hasDateOfBirth"
+    column_name: "date_of_birth"
+    datatype: "xsd:date"
+
+  - property_concept_uri: "https://spec.edmcouncil.org/fibo/vocabulary/FND/AgentsAndPeople/People/hasPointOfContact"
+    column_name: "email"
+    datatype: "xsd:string"
+
+  - property_concept_uri: "https://spec.edmcouncil.org/fibo/vocabulary/FND/Relations/Relations/hasName"
+    column_name: "last_name"
+    datatype: "xsd:string"

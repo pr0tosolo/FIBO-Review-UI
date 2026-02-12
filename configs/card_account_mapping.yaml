@@ -1,0 +1,33 @@
+# R2RML Mapping: LOAN/CardAccounts -> DuckDB credit_cards table
+# Maps the FIBO PaymentCard ClassConcept to physical credit card data.
+#
+# Graph path:
+#   PaymentCard --[has card verification code]--> CardVerificationCodeValue
+#   PaymentCard --[has credit card network]--> CreditCardNetwork
+
+triples_map_uri: "urn:mapping:payment-card"
+label: "Payment Card Mapping"
+source_type: duckdb
+connection_string: "seed/agent_config.duckdb"
+sql_query: "SELECT id, card_type, network, primary_account_number, expiration_date, verification_code, is_active, credit_limit, currency, cardholder_id FROM credit_cards WHERE id = :id"
+subject_class_uri: "https://spec.edmcouncil.org/fibo/vocabulary/LOAN/LoansSpecific/CardAccounts/PaymentCard"
+subject_template: "urn:fibo:card:{id}"
+sla_ms: 50
+latency_class: hot
+
+column_mappings:
+  - property_concept_uri: "https://spec.edmcouncil.org/fibo/vocabulary/LOAN/LoansSpecific/CardAccounts/hasCardVerificationCode"
+    column_name: "verification_code"
+    datatype: "xsd:string"
+
+  - property_concept_uri: "https://spec.edmcouncil.org/fibo/vocabulary/LOAN/LoansSpecific/CardAccounts/hasCreditCardNetwork"
+    column_name: "network"
+    datatype: "xsd:string"
+
+  - property_concept_uri: "https://spec.edmcouncil.org/fibo/vocabulary/LOAN/LoansSpecific/CardAccounts/hasPrimaryCardAccountNumber"
+    column_name: "primary_account_number"
+    datatype: "xsd:string"
+
+  - property_concept_uri: "https://spec.edmcouncil.org/fibo/vocabulary/FND/Accounting/CurrencyAmount/hasAmount"
+    column_name: "credit_limit"
+    datatype: "xsd:decimal"

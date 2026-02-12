@@ -1,0 +1,33 @@
+{
+    "@context": {
+        "fibo-fbc-pas-caa": "https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/",
+        "fibo-be-fct-fct": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/",
+        "fibo-fnd-acc-cur": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/",
+        "fibo-fnd-dt-fd": "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/FinancialDates/",
+        "fibo-loan-spc-crd": "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansSpecific/CardAccounts/",
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+        "IndividualTransaction": "fibo-fbc-pas-caa:IndividualTransaction",
+        "Merchant": "fibo-be-fct-fct:Merchant",
+        "TransactionRecord": "fibo-fbc-pas-caa:TransactionRecord",
+        "hasTransactionDate": {
+            "@id": "fibo-fbc-pas-caa:hasTransactionDate",
+            "@type": "xsd:date"
+        },
+        "hasMonetaryAmount": "fibo-fnd-acc-cur:hasMonetaryAmount",
+        "appliesToAccount": "fibo-fbc-pas-caa:appliesToAccount"
+    },
+    "@graph": [
+        {
+            "@id": "_:t1",
+            "@type": "IndividualTransaction",
+            "rdfs:label": "Example Transaction",
+            "hasTransactionDate": "2026-02-01",
+            "hasMonetaryAmount": {
+                "amount": 150.00,
+                "currency": "USD"
+            },
+            "appliesToAccount": "ACC-12345"
+        }
+    ]
+}

@@ -1,0 +1,169 @@
+@prefix biz: <https://example.com/ontology/business/> .
+@prefix ops: <https://example.com/ontology/operations/> .
+@prefix mem: <https://example.com/ontology/memory/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# A) Core Business Ontology (Stable Meaning)
+#################################################################
+
+# --- Classes ---
+biz:LineOfBusiness a owl:Class .
+biz:Product a owl:Class ; rdfs:subClassOf biz:LineOfBusiness . # Or connected via hasProduct
+biz:Feature a owl:Class .
+biz:Term a owl:Class .
+biz:Policy a owl:Class .
+
+# --- Properties ---
+biz:hasProduct a owl:ObjectProperty ;
+    rdfs:domain biz:LineOfBusiness ;
+    rdfs:range biz:Product .
+
+biz:hasFeature a owl:ObjectProperty ;
+    rdfs:domain biz:Product ;
+    rdfs:range biz:Feature .
+
+biz:hasTerm a owl:ObjectProperty ;
+    rdfs:domain biz:Feature ;
+    rdfs:range biz:Term .
+
+biz:hasPolicy a owl:ObjectProperty ;
+    rdfs:domain biz:Feature ;
+    rdfs:range biz:Policy .
+
+# --- Instances (Example: Payments -> Zelle) ---
+biz:Payments a biz:LineOfBusiness .
+
+biz:Zelle a biz:Product .
+biz:Payments biz:hasProduct biz:Zelle .
+
+biz:BillPay a biz:Product .
+biz:Payments biz:hasProduct biz:BillPay .
+
+# Zelle Features
+biz:PaymentInstruction a biz:Feature .
+biz:Zelle biz:hasFeature biz:PaymentInstruction .
+
+biz:ZelleLimits a biz:Feature .
+biz:Zelle biz:hasFeature biz:ZelleLimits .
+
+# Terms for ZelleLimits
+biz:DailyLimit a biz:Term .
+biz:ZelleLimits biz:hasTerm biz:DailyLimit .
+
+biz:MinAmount a biz:Term .
+biz:ZelleLimits biz:hasTerm biz:MinAmount .
+
+
+#################################################################
+# B) Operational Context Ontology (Access & Packaging)
+#################################################################
+
+# --- Classes ---
+ops:FeatureKnowledgePack a owl:Class .
+ops:MappingSpec a owl:Class .
+ops:LogicalSource a owl:Class .
+ops:DatabaseSource a owl:Class .
+ops:DirectHttpRequestSource a owl:Class .
+ops:DataProduct a owl:Class .
+ops:Dataset a owl:Class .
+ops:DataElement a owl:Class .
+
+# --- Properties ---
+ops:hasKnowledgePack a owl:ObjectProperty ;
+    rdfs:domain biz:Feature ;
+    rdfs:range ops:FeatureKnowledgePack .
+
+ops:hasMapping a owl:ObjectProperty ;
+    rdfs:domain ops:FeatureKnowledgePack ;
+    rdfs:range ops:MappingSpec .
+
+ops:hasLogicalSource a owl:ObjectProperty ;
+    rdfs:domain ops:FeatureKnowledgePack ;
+    rdfs:range ops:LogicalSource .
+
+ops:source a owl:ObjectProperty ;
+    rdfs:domain ops:LogicalSource ;
+    rdfs:range [ owl:unionOf (ops:DatabaseSource ops:DirectHttpRequestSource) ] .
+
+ops:outputDataset a owl:ObjectProperty ;
+    rdfs:domain ops:FeatureKnowledgePack ;
+    rdfs:range ops:Dataset .
+
+# Data Props
+ops:slaMs a owl:DatatypeProperty ; rdfs:range xsd:integer .
+ops:latencyClass a owl:DatatypeProperty ; rdfs:range xsd:string .
+ops:endpoint a owl:DatatypeProperty ; rdfs:range xsd:string .
+ops:referenceFormulation a owl:DatatypeProperty ; rdfs:range xsd:string .
+ops:iterator a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+# --- Instances ---
+
+# Knowledge Pack for Zelle Limits
+ops:ZelleLimitsKnowledgePack a ops:FeatureKnowledgePack .
+biz:ZelleLimits ops:hasKnowledgePack ops:ZelleLimitsKnowledgePack .
+
+ops:ZelleLimitsMapping a ops:MappingSpec .
+ops:ZelleLimitsKnowledgePack ops:hasMapping ops:ZelleLimitsMapping .
+
+ops:ZelleLimitsDataset a ops:Dataset .
+ops:ZelleLimitsKnowledgePack ops:outputDataset ops:ZelleLimitsDataset .
+
+# Logical Source
+ops:ZelleLimitsLogicalSource a ops:LogicalSource ;
+    ops:referenceFormulation "JSONPath" ;
+    ops:iterator "$.limits[*]" ;
+    ops:slaMs 300 ;
+    ops:latencyClass "hot" .
+
+ops:ZelleLimitsKnowledgePack ops:hasLogicalSource ops:ZelleLimitsLogicalSource .
+
+ops:ZelleLimitsServiceEndpoint a ops:DirectHttpRequestSource ;
+    ops:endpoint "/zelle/limits" .
+
+ops:ZelleLimitsLogicalSource ops:source ops:ZelleLimitsServiceEndpoint .
+
+
+#################################################################
+# C) Memory Bundling (Agent Manifest Structure)
+#################################################################
+
+# --- Classes ---
+mem:MemoryConfig a owl:Class ; rdfs:subClassOf ops:DataProduct .
+mem:MemorySection a owl:Class .
+
+# --- Properties ---
+mem:hasSection a owl:ObjectProperty ;
+    rdfs:domain mem:MemoryConfig ;
+    rdfs:range mem:MemorySection .
+
+mem:forKnowledgePack a owl:ObjectProperty ;
+    rdfs:domain mem:MemorySection ;
+    rdfs:range ops:FeatureKnowledgePack .
+
+# Data Props for Section
+mem:ttlSeconds a owl:DatatypeProperty ; rdfs:range xsd:integer .
+mem:slaMs a owl:DatatypeProperty ; rdfs:range xsd:integer .
+mem:latencyClass a owl:DatatypeProperty ; rdfs:range xsd:string .
+mem:schemaVersion a owl:DatatypeProperty ; rdfs:range xsd:string .
+mem:stableURI a owl:DatatypeProperty ; rdfs:range xsd:anyURI .
+mem:etag a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+# --- Instances ---
+
+# The App Memory Config
+mem:PaymentsAppMemoryConfig a mem:MemoryConfig .
+
+# A Specific Section (Hot)
+mem:ZelleLimitsSection a mem:MemorySection ;
+    mem:forKnowledgePack ops:ZelleLimitsKnowledgePack ;
+    mem:ttlSeconds 300 ;
+    mem:slaMs 300 ;
+    mem:latencyClass "hot" ;
+    mem:schemaVersion "v1" ;
+    mem:stableURI "urn:chase:mem:payments:zelle:limits"^^xsd:anyURI .
+
+mem:PaymentsAppMemoryConfig mem:hasSection mem:ZelleLimitsSection .
